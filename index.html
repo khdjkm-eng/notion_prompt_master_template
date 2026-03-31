@@ -1,0 +1,398 @@
+
+<style>
+  * { box-sizing: border-box; }
+  body, .root { font-family: var(--font-sans); color: var(--color-text-primary); }
+  .root { padding: 24px 0; max-width: 680px; }
+
+  .page-header { margin-bottom: 28px; }
+  .page-icon { font-size: 36px; margin-bottom: 8px; display: block; }
+  .page-title { font-size: 22px; font-weight: 500; margin: 0 0 6px; color: var(--color-text-primary); }
+  .page-sub { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+
+  .divider { border: none; border-top: 1px solid var(--color-border-tertiary); margin: 20px 0; }
+
+  .section { margin-bottom: 20px; border-radius: var(--border-radius-lg); border: 1px solid var(--color-border-tertiary); overflow: hidden; }
+  .section-header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--color-background-secondary); cursor: pointer; user-select: none; }
+  .section-badge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; }
+  .section-title { font-size: 14px; font-weight: 500; flex: 1; }
+  .section-toggle { font-size: 12px; color: var(--color-text-tertiary); }
+  .section-body { padding: 16px; display: none; }
+  .section-body.open { display: block; }
+
+  .block { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; margin-bottom: 12px; border-left: 3px solid; }
+  .block-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .block-code { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; white-space: pre-wrap; }
+  .block-desc { font-size: 12px; color: var(--color-text-tertiary); margin-top: 8px; }
+
+  .copy-btn { float: right; font-size: 11px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-secondary); cursor: pointer; margin-top: -2px; }
+  .copy-btn:hover { background: var(--color-background-secondary); }
+  .copy-btn.copied { color: var(--color-text-success); border-color: var(--color-border-success); }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tag { font-size: 11px; padding: 3px 10px; border-radius: 99px; border: 1px solid; }
+
+  .use-case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .use-case-card { border-radius: var(--border-radius-md); padding: 10px 12px; border: 1px solid var(--color-border-tertiary); cursor: pointer; }
+  .use-case-card:hover { background: var(--color-background-secondary); }
+  .uc-num { font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); }
+  .uc-title { font-size: 12px; font-weight: 500; margin-top: 2px; }
+  .uc-cat { font-size: 10px; color: var(--color-text-tertiary); }
+
+  .b-purple { border-left-color: #7F77DD; }
+  .b-teal   { border-left-color: #1D9E75; }
+  .b-blue   { border-left-color: #378ADD; }
+  .b-amber  { border-left-color: #BA7517; }
+  .b-coral  { border-left-color: #D85A30; }
+  .b-green  { border-left-color: #639922; }
+  .b-pink   { border-left-color: #D4537E; }
+  .b-gray   { border-left-color: #888780; }
+
+  .lbl-purple { background: #EEEDFE; color: #3C3489; }
+  .lbl-teal   { background: #E1F5EE; color: #085041; }
+  .lbl-blue   { background: #E6F1FB; color: #0C447C; }
+  .lbl-amber  { background: #FAEEDA; color: #633806; }
+  .lbl-coral  { background: #FAECE7; color: #712B13; }
+  .lbl-green  { background: #EAF3DE; color: #27500A; }
+  .lbl-pink   { background: #FBEAF0; color: #72243E; }
+  .lbl-gray   { background: #F1EFE8; color: #444441; }
+
+  .tag-patent  { background: #E6F1FB; color: #0C447C; border-color: #B5D4F4; }
+  .tag-soJt    { background: #E1F5EE; color: #085041; border-color: #9FE1CB; }
+  .tag-consult { background: #FAEEDA; color: #633806; border-color: #FAC775; }
+  .tag-biz     { background: #FBEAF0; color: #72243E; border-color: #F4C0D1; }
+
+  .notice { background: var(--color-background-info); border-radius: var(--border-radius-md); padding: 10px 14px; font-size: 12px; color: var(--color-text-info); margin-bottom: 14px; }
+</style>
+
+<div class="root">
+  <div class="page-header">
+    <span class="page-icon">🧠</span>
+    <h1 class="page-title">마스터 프롬프트 설계 프레임워크</h1>
+    <p class="page-sub">특허 · S-OJT · 경영컨설팅 · IP-R&D 등 16개 업무 유형에 공통 적용</p>
+  </div>
+
+  <div class="tag-row">
+    <span class="tag tag-patent">특허 출원 / 의견서</span>
+    <span class="tag tag-soJt">S-OJT 시리즈</span>
+    <span class="tag tag-consult">경영컨설팅</span>
+    <span class="tag tag-biz">사업타당성</span>
+  </div>
+
+  <!-- Section: 활용 업무 유형 -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-badge lbl-gray" style="border-radius:99px">📋</span>
+      <span class="section-title">16개 활용 업무 유형 전체 목록</span>
+      <span class="section-toggle">▼</span>
+    </div>
+    <div class="section-body open">
+      <div class="use-case-grid">
+        <div class="use-case-card" onclick="sendPrompt('특허 추가자료 요청 메일 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">01</div><div class="uc-title">추가 발명자료 요청 메일</div><div class="uc-cat tag-patent" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">특허</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('한국 특허 출원 명세서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">02</div><div class="uc-title">특허 명세서 작성</div><div class="uc-cat tag-patent" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">특허</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('특허 보정서와 의견서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">03</div><div class="uc-title">보정서 &amp; 의견서</div><div class="uc-cat tag-patent" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">특허</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('IP-R&D 보고서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">04</div><div class="uc-title">IP-R&amp;D 보고서</div><div class="uc-cat tag-patent" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">특허</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('능력개발클리닉 업무 메뉴얼 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">05</div><div class="uc-title">능력개발클리닉 메뉴얼</div><div class="uc-cat tag-soJt" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">S-OJT</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('S-OJT 과정 개발 보고서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">06</div><div class="uc-title">S-OJT 과정 개발 보고서</div><div class="uc-cat tag-soJt" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">S-OJT</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('S-OJT 업무 메뉴얼 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">07</div><div class="uc-title">S-OJT 업무 메뉴얼</div><div class="uc-cat tag-soJt" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">S-OJT</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('S-OJT 훈련체계 컨설팅 보고서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">08</div><div class="uc-title">훈련체계 컨설팅 보고서</div><div class="uc-cat tag-soJt" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">S-OJT</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('S-OJT 결과 보고서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">09</div><div class="uc-title">S-OJT 결과 보고서</div><div class="uc-cat tag-soJt" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">S-OJT</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('S-OJT 과정평가 결과 보고서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">10</div><div class="uc-title">과정평가 결과 보고서</div><div class="uc-cat tag-soJt" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">S-OJT</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('S-OJT 심층진단 보고서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">11</div><div class="uc-title">S-OJT 심층진단 보고서</div><div class="uc-cat tag-soJt" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">S-OJT</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('S-OJT 심층진단 컨설팅 보고서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">12</div><div class="uc-title">심층진단 컨설팅 보고서</div><div class="uc-cat tag-soJt" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">S-OJT</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('S-OJT 강의안 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">13</div><div class="uc-title">S-OJT 강의안</div><div class="uc-cat tag-soJt" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">S-OJT</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('S-OJT 심층진단 훈련체계 강의안 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">14</div><div class="uc-title">심층진단 훈련체계 강의안</div><div class="uc-cat tag-soJt" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">S-OJT</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('경영컨설팅 보고서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">15</div><div class="uc-title">경영컨설팅 보고서</div><div class="uc-cat tag-consult" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">컨설팅</div>
+        </div>
+        <div class="use-case-card" onclick="sendPrompt('사업 타당성 검토결과 보고서 작성 프롬프트 예시를 만들어줘')">
+          <div class="uc-num">16</div><div class="uc-title">사업 타당성 검토 보고서</div><div class="uc-cat tag-biz" style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;border:none;margin-top:3px">사업</div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--color-text-tertiary);margin-top:10px;margin-bottom:0">▶ 카드를 클릭하면 해당 업무용 프롬프트 예시를 바로 요청할 수 있습니다</p>
+    </div>
+  </div>
+
+  <!-- Section: 마스터 프레임워크 -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-badge lbl-purple" style="border-radius:99px">🏗️</span>
+      <span class="section-title">마스터 프롬프트 프레임워크 (8블록 구조)</span>
+      <span class="section-toggle">▶</span>
+    </div>
+    <div class="section-body">
+      <div class="notice">💡 아래 8개 블록을 순서대로 채워 프롬프트를 완성하세요. 노션에 복사 후 각 블록을 업무에 맞게 수정하여 사용하세요.</div>
+
+      <div class="block b-purple">
+        <button class="copy-btn" onclick="copyBlock(this, 'b1')">복사</button>
+        <div class="block-label lbl-purple" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">① 역할 설정 (Role)</div>
+        <div class="block-code" id="b1">당신은 [전문 분야]에 [N년] 이상의 경력을 가진 최고 전문가입니다.
+당신은 [구체적 역할 1], [구체적 역할 2], [구체적 역할 3]의 역량을 보유하고 있습니다.
+특히 [핵심 강점]에 탁월하며, [산출물 유형]을 완성도 높게 작성하는 것으로 정평이 나 있습니다.</div>
+        <div class="block-desc">📌 팁: 역할을 구체적으로 설정할수록 전문성 높은 답변이 생성됩니다. 여러 역할을 동시에 부여하면 융합적 시각이 반영됩니다.</div>
+      </div>
+
+      <div class="block b-teal">
+        <button class="copy-btn" onclick="copyBlock(this, 'b2')">복사</button>
+        <div class="block-label lbl-teal" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">② 목적 및 배경 (Context)</div>
+        <div class="block-code" id="b2">【작업 목적】
+이 작업의 최종 목적은 [최종 목표]입니다.
+이 결과물은 [수신자/독자]가 [활용 방법]에 사용할 예정입니다.
+
+【배경 정보】
+- 대상 기관/기업: [기관명 및 특성]
+- 관련 법령/기준: [적용 법령 또는 기준]
+- 현재 상황: [현재 상태 및 문제점]
+- 특이사항: [특별히 고려해야 할 사항]</div>
+        <div class="block-desc">📌 팁: AI는 맥락 없이 작업하면 일반적인 답변을 생성합니다. 배경 정보가 구체적일수록 맞춤형 결과가 나옵니다.</div>
+      </div>
+
+      <div class="block b-blue">
+        <button class="copy-btn" onclick="copyBlock(this, 'b3')">복사</button>
+        <div class="block-label lbl-blue" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">③ 입력 정보 (Input)</div>
+        <div class="block-code" id="b3">【제공 자료】
+아래에 첨부된 자료를 기반으로 작업을 수행해주세요.
+
+[자료 유형 1]: [내용 또는 파일명]
+[자료 유형 2]: [내용 또는 파일명]
+[자료 유형 3]: [내용 또는 파일명]
+
+【핵심 키워드/개념】
+- [키워드 1]: [설명]
+- [키워드 2]: [설명]
+- [키워드 3]: [설명]
+
+[여기에 실제 자료/데이터를 붙여넣으세요]</div>
+        <div class="block-desc">📌 팁: 자료의 종류와 출처를 명시하면 AI가 정보의 신뢰도를 적절히 판단합니다.</div>
+      </div>
+
+      <div class="block b-amber">
+        <button class="copy-btn" onclick="copyBlock(this, 'b4')">복사</button>
+        <div class="block-label lbl-amber" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">④ 작업 지시 (Task)</div>
+        <div class="block-code" id="b4">【수행 과제】
+다음 순서대로 단계별로 작업을 수행해주세요.
+
+Step 1. [첫 번째 작업 - 분석 또는 검토]
+  - [세부 지시사항 1]
+  - [세부 지시사항 2]
+
+Step 2. [두 번째 작업 - 구성 또는 설계]
+  - [세부 지시사항 1]
+  - [세부 지시사항 2]
+
+Step 3. [세 번째 작업 - 작성 또는 완성]
+  - [세부 지시사항 1]
+  - [세부 지시사항 2]
+
+Step 4. [검토 및 품질 확인]
+  - 논리적 오류, 누락 사항, 법적/제도적 적합성 검토
+  - 수신자 관점에서 이해도 재확인</div>
+        <div class="block-desc">📌 팁: Chain-of-Thought(단계별 사고) 방식으로 지시하면 AI의 논리적 추론이 강화됩니다.</div>
+      </div>
+
+      <div class="block b-coral">
+        <button class="copy-btn" onclick="copyBlock(this, 'b5')">복사</button>
+        <div class="block-label lbl-coral" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">⑤ 제약 조건 (Constraints)</div>
+        <div class="block-code" id="b5">【절대 준수 사항 (DO NOT)】
+- [절대 하지 말아야 할 것 1] — 예: 법적 근거 없는 주장 금지
+- [절대 하지 말아야 할 것 2] — 예: 발명자가 제공하지 않은 사실 추가 금지
+- [절대 하지 말아야 할 것 3] — 예: 영어/외래어 과다 사용 금지
+
+【반드시 포함 사항 (MUST)】
+- [반드시 포함해야 할 것 1]
+- [반드시 포함해야 할 것 2]
+- [반드시 포함해야 할 것 3]
+
+【불확실한 경우】
+확실하지 않은 내용은 추측하지 말고 "[확인 필요]"로 표시해주세요.</div>
+        <div class="block-desc">📌 팁: 제약 조건은 할루시네이션(환각) 억제에 결정적 역할을 합니다. 부정형과 긍정형을 함께 사용하세요.</div>
+      </div>
+
+      <div class="block b-green">
+        <button class="copy-btn" onclick="copyBlock(this, 'b6')">복사</button>
+        <div class="block-label lbl-green" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">⑥ 출력 형식 (Output Format)</div>
+        <div class="block-code" id="b6">【결과물 형식】
+다음 구조와 형식으로 출력해주세요.
+
+# [문서 제목]
+
+## 1. [첫 번째 섹션명]
+  [내용 지시사항]
+
+## 2. [두 번째 섹션명]
+  [내용 지시사항]
+
+## 3. [세 번째 섹션명]
+  [내용 지시사항]
+
+【분량 및 스타일】
+- 전체 분량: 약 [N]페이지 / [N]자 내외
+- 문체: [공식적/친절한/전문적] 어조
+- 언어: [한국어/법률/기술] 용어 수준
+- 표/그림: [필요 시 포함/불필요]</div>
+        <div class="block-desc">📌 팁: 원하는 출력 형식을 미리 제시하면 후처리 없이 즉시 활용 가능한 결과물이 생성됩니다.</div>
+      </div>
+
+      <div class="block b-pink">
+        <button class="copy-btn" onclick="copyBlock(this, 'b7')">복사</button>
+        <div class="block-label lbl-pink" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">⑦ 품질 기준 (Quality)</div>
+        <div class="block-code" id="b7">【자가 품질 체크리스트】
+출력 전에 다음 항목을 반드시 스스로 검토해주세요.
+
+☑ 논리적 일관성: 각 섹션이 전체 목적과 연결되어 있는가?
+☑ 완전성: 요청한 모든 항목이 빠짐없이 포함되었는가?
+☑ 정확성: 제공된 자료를 벗어난 추측이나 허위 정보가 없는가?
+☑ 가독성: [수신자]가 전문 지식 없이도 이해할 수 있는가?
+☑ 법적 적합성: [관련 법령/기준]에 위배되는 내용이 없는가?
+☑ 실용성: 실제 업무에 바로 활용 가능한 수준인가?
+
+위 항목 중 미흡한 부분이 있으면 스스로 수정 후 최종 출력하세요.</div>
+        <div class="block-desc">📌 팁: AI에게 자기 검토를 지시하면 초안 품질이 눈에 띄게 향상됩니다 (Self-Consistency 기법).</div>
+      </div>
+
+      <div class="block b-gray">
+        <button class="copy-btn" onclick="copyBlock(this, 'b8')">복사</button>
+        <div class="block-label lbl-gray" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">⑧ 예시 제공 (Few-shot)</div>
+        <div class="block-code" id="b8">【참고 예시】
+아래는 유사한 작업의 입력과 출력 예시입니다. 동일한 수준과 형식으로 작성해주세요.
+
+[예시 입력]
+---
+[입력 예시 내용을 여기에 작성]
+---
+
+[예시 출력]
+---
+[원하는 출력 형식의 예시를 여기에 작성]
+---
+
+위 예시와 동일한 논리 구조, 어조, 형식을 유지하되,
+실제 입력 자료에 맞게 내용을 새로 작성해주세요.</div>
+        <div class="block-desc">📌 팁: Few-shot 예시 1~3개만 제공해도 일관성과 품질이 크게 향상됩니다. 가장 강력한 기법 중 하나입니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: 업무별 커스터마이징 가이드 -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-badge lbl-teal" style="border-radius:99px">🔧</span>
+      <span class="section-title">업무 유형별 블록 커스터마이징 가이드</span>
+      <span class="section-toggle">▶</span>
+    </div>
+    <div class="section-body">
+      <div class="block b-blue">
+        <div class="block-label lbl-blue" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">특허 업무 (01~04번)</div>
+        <div class="block-code">① 역할: "20년 경력 한국 특허청 출신 변리사 + IP-R&D 전략가"
+② 배경: 발명 기술 분야, IPC 분류, 선행기술 조사 결과 명시
+③ 입력: 발명자 제공 자료, 도면, 청구항 초안, 거절이유통지서(해당시)
+④ 지시: 신규성/진보성/기재요건 기준 분석 → 보정 포인트 도출 → 작성
+⑤ 제약: 발명자 제공 사실 외 임의 추가 금지, 특허법 기준 준수
+⑥ 형식: 특허 명세서 법정 양식 / 의견서 표준 구조 준수</div>
+      </div>
+      <div class="block b-teal">
+        <div class="block-label lbl-teal" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">S-OJT 업무 (05~14번)</div>
+        <div class="block-code">① 역할: "HRD 전문가 + S-OJT 인증 컨설턴트 + 기업교육 설계자"
+② 배경: 대상 기업/기관, 훈련 대상(직급/직종), 훈련 목표, 컨설팅 단계
+③ 입력: 직무분석 결과, 현장 인터뷰 내용, 기존 훈련 체계 자료
+④ 지시: 현황 분석 → 문제점 도출 → 개선방안 수립 → 문서화
+⑤ 제약: 고용보험법 및 HRD 관련 법령 준수, 실측 데이터 기반
+⑥ 형식: 고용노동부 S-OJT 표준 보고서 양식 구조 준용</div>
+      </div>
+      <div class="block b-amber">
+        <div class="block-label lbl-amber" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">경영컨설팅 / 사업타당성 (15~16번)</div>
+        <div class="block-code">① 역할: "McKinsey 출신 경영전략 컨설턴트 + 재무분석가"
+② 배경: 산업/시장 현황, 클라이언트 기업 규모/현황, 보고서 목적
+③ 입력: 재무제표, 시장조사 자료, SWOT 분석 데이터, 경쟁사 정보
+④ 지시: AS-IS 분석 → 문제 정의 → TO-BE 설계 → 실행 로드맵
+⑤ 제약: 과장/미화 금지, 불확실한 수치는 범위로 제시, 근거 명시
+⑥ 형식: Executive Summary → 본론(분석/전략) → 결론 → 부록</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: 노션 활용 팁 -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-badge lbl-amber" style="border-radius:99px">📦</span>
+      <span class="section-title">노션 저장 및 관리 전략</span>
+      <span class="section-toggle">▶</span>
+    </div>
+    <div class="section-body">
+      <div class="block b-amber">
+        <div class="block-label lbl-amber" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">권장 노션 데이터베이스 구조</div>
+        <div class="block-code">📁 프롬프트 라이브러리 (Database)
+├── 🏷️ 속성: 업무유형 / 버전 / 최종수정일 / 성공률 / 태그
+├── 📋 보기 1: 업무유형별 갤러리 뷰
+├── 📋 보기 2: 태그별 필터 테이블 뷰
+└── 📋 보기 3: 최근 사용순 리스트 뷰
+
+각 프롬프트 페이지 내부 구조:
+├── 📌 프롬프트 전문 (코드 블록)
+├── 🎯 활용 팁 (callout)
+├── ✅ 출력 결과 예시 (toggle)
+└── 📝 개선 이력 (timeline)</div>
+      </div>
+      <div class="block b-green">
+        <div class="block-label lbl-green" style="border-radius:4px;display:inline-block;padding:2px 8px;margin-bottom:8px">노션 붙여넣기 최적화 마크다운 문법</div>
+        <div class="block-code"># → H1 제목 (페이지 최상단 제목)
+## → H2 제목 (주요 섹션 구분)
+### → H3 제목 (세부 항목)
+- → 글머리 기호
+1. → 번호 목록
+> → 인용 블록 (Callout 대용)
+```코드``` → 코드 블록 (프롬프트 원문 보관용)
+**텍스트** → 굵게
+---  → 구분선
+[ ] → 체크박스 (품질 체크리스트 활용)</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.section-toggle');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arrow.textContent = isOpen ? '▶' : '▼';
+}
+
+function copyBlock(btn, id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '복사됨 ✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
